@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-09T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "user-input",
+        "type": "input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "description": "User types a question or message",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chat-assistant-agent",
+        "type": "agent",
+        "label": "Chat Assistant Agent",
+        "nodeCategory": "agent",
+        "description": "Conversational AI that responds to user queries with helpful and contextual information",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "response-output",
+        "type": "end",
+        "label": "Chat Response",
+        "nodeCategory": "end",
+        "description": "AI response sent back to user",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "user-input", "target": "chat-assistant-agent" },
+      { "source": "chat-assistant-agent", "target": "response-output" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6937cb5ce6ce9b78c389bb4d",
+      "node_id": "chat-assistant-agent",
+      "name": "Chat Assistant Agent",
+      "description": "Conversational AI assistant that responds to user queries with helpful, accurate, and contextual information. Maintains conversation context and provides friendly, professional responses.",
+      "agent_role": "Conversational AI Assistant",
+      "agent_goal": "Respond to user queries with helpful, accurate, and contextual information while maintaining a friendly and professional tone",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": ["MEMORY"],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-09T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
